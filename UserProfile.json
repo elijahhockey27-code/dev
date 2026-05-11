@@ -1,0 +1,89 @@
+{
+  "name": "UserProfile",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "body_type": {
+      "type": "string",
+      "enum": [
+        "skinny",
+        "average",
+        "chubby",
+        "athletic"
+      ]
+    },
+    "mindset_level": {
+      "type": "string"
+    },
+    "money_situation": {
+      "type": "string"
+    },
+    "goals": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "level": {
+      "type": "number",
+      "default": 1
+    },
+    "xp": {
+      "type": "number",
+      "default": 0
+    },
+    "xp_to_next": {
+      "type": "number",
+      "default": 500
+    },
+    "streak": {
+      "type": "number",
+      "default": 0
+    },
+    "last_checkin": {
+      "type": "string",
+      "format": "date"
+    },
+    "avatar_url": {
+      "type": "string"
+    },
+    "stats": {
+      "type": "object",
+      "properties": {
+        "strength": {
+          "type": "number",
+          "default": 1
+        },
+        "discipline": {
+          "type": "number",
+          "default": 1
+        },
+        "charisma": {
+          "type": "number",
+          "default": 1
+        },
+        "wealth": {
+          "type": "number",
+          "default": 1
+        },
+        "calm": {
+          "type": "number",
+          "default": 1
+        },
+        "knowledge": {
+          "type": "number",
+          "default": 1
+        }
+      }
+    },
+    "onboarding_complete": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "name"
+  ]
+}

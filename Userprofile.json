@@ -1,0 +1,47 @@
+{
+  "name": "Schedule",
+  "type": "object",
+  "properties": {
+    "day_of_week": {
+      "type": "string",
+      "enum": [
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday",
+        "sunday"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "time": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "fitness",
+        "mind",
+        "money",
+        "calm",
+        "skill",
+        "social",
+        "other"
+      ]
+    },
+    "description": {
+      "type": "string"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "required": [
+    "day_of_week",
+    "title"
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "name": "Quest",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "fitness",
+        "mind",
+        "money",
+        "calm",
+        "skill",
+        "social"
+      ]
+    },
+    "xp_reward": {
+      "type": "number",
+      "default": 50
+    },
+    "stat_boost": {
+      "type": "string"
+    },
+    "is_daily": {
+      "type": "boolean",
+      "default": true
+    },
+    "completed_dates": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "is_completed_today": {
+      "type": "boolean",
+      "default": false
+    },
+    "difficulty": {
+      "type": "string",
+      "enum": [
+        "easy",
+        "medium",
+        "hard"
+      ],
+      "default": "medium"
+    }
+  },
+  "required": [
+    "title",
+    "category"
+  ]
+}

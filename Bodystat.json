@@ -1,0 +1,45 @@
+{
+  "name": "BodyStat",
+  "type": "object",
+  "properties": {
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "weight": {
+      "type": "number"
+    },
+    "weight_unit": {
+      "type": "string",
+      "enum": [
+        "lbs",
+        "kg"
+      ],
+      "default": "lbs"
+    },
+    "body_fat": {
+      "type": "number"
+    },
+    "muscle_mass": {
+      "type": "number"
+    },
+    "workout_done": {
+      "type": "boolean",
+      "default": false
+    },
+    "workout_notes": {
+      "type": "string"
+    },
+    "photo_url": {
+      "type": "string"
+    },
+    "mood": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 10
+ }
+  },
+  "required": [
+    "date"
+  ]
+}

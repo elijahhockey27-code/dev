@@ -1,0 +1,36 @@
+import { Outlet, Link, useLocation } from "react-router-dom";
+import { Home, Sword, BookOpen, DollarSign, Bot, Calendar } from "lucide-react";
+
+const NAV = [
+  { path: "/", icon: Home, label: "Home" },
+  { path: "/quests", icon: Sword, label: "Quests" },
+  { path: "/chronicle", icon: BookOpen, label: "Chronicle" },
+  { path: "/money", icon: DollarSign, label: "Money" },
+  { path: "/aria", icon: Bot, label: "ARIA" },
+  { path: "/schedule", icon: Calendar, label: "Schedule" },
+];
+
+export default function Layout() {
+  const { pathname } = useLocation();
+
+  return (
+    <div className="min-h-screen bg-background flex flex-col max-w-md mx-auto relative">
+      <main className="flex-1 overflow-y-auto pb-20">
+        <Outlet />
+      </main>
+      <nav className="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-card border-t border-border flex items-center justify-around px-2 py-2 z-50">
+        {NAV.map(({ path, icon: Icon, label }) => {
+          const active = pathname === path;
+          return (
+            <Link key={path} to={path} className="flex flex-col items-center gap-0.5 px-2 py-1 min-w-[40px]">
+              <Icon size={20} className={active ? "nav-active" : "text-muted-foreground"} />
+              <span className={`text-[10px] font-semibold tracking-wider ${active ? "text-primary" : "text-muted-foreground"}`}>
+                {label}
+              </span>
+            </Link>
+          );
+        })}
+      </nav>
+    </div>
+  );
+}
